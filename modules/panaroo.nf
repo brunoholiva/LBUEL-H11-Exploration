@@ -14,12 +14,14 @@ process PANAROO_PAN_GENOME {
   publishDir "${params.outdir}/panaroo/", mode: 'copy'
   tag { "Panaroo core-genome" }
   cpus 10
+  publishDir "${params.outdir}/panaroo/"
 
   input:
   path gff_files
 
   output:
   path "panaroo_out/*"
+
   script:
   """
   mkdir -p panaroo_out

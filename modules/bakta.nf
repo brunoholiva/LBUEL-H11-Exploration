@@ -14,8 +14,8 @@ process BAKTA_ANNOTATE {
   cpus 10
   memory '16 GB'
   container 'oschwengers/bakta:v1.11.3'
-  publishDir "${params.outdir}/bakta", mode: 'copy'
   tag { "Bakta on ${genome.baseName}" }
+  publishDir "${params.outdir}/bakta", mode: 'copy'
 
   input:
   path genome
