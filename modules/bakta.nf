@@ -4,9 +4,9 @@
  * Module: Bakta annotation
  * Inputs:
  *  - path genome: FASTA file
- *  - val  db: absolute path to Bakta DB (string, not copied)
+ *  - val  db: absolute path to Bakta DB
  * Outputs:
- *  - path "<prefix>.bakta/<prefix>.gff3": GFF for Panaroo
+ *  - path '<prefix>.bakta/<prefix>.gff3': GFF for Panaroo
  */
 
 process BAKTA_ANNOTATE {
