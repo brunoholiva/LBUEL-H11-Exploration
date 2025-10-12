@@ -1,31 +1,21 @@
 #!/usr/bin/env nextflow
 
-/*
- * Module: Panaroo pangenome
- * Inputs:
- *  - path gff_files: collection of GFF3 files (from collect())
- * Outputs:
- *  - path "panaroo_out/*": Panaroo outputs
- */
 
-process PANAROO_PAN_GENOME {
-  label 'panaroo'
-  container 'staphb/panaroo:1.5.2'
-  publishDir "${params.outdir}/panaroo/", mode: 'copy'
-  tag { "Panaroo core-genome" }
-  cpus 10
-  publishDir "${params.outdir}/panaroo/"
+process PANAROO {
+    label 'panaroo'
+    container 'staphb/panaroo:1.5.2'
+    publishDir "${params.outdir}/panaroo/", mode: 'copy'
+    tag { "Core-Genome analysis" }
+    publishDir "${params.outdir}/panaroo/"
 
-  input:
-  path gff_files
+    input:
+    path gff_files
 
-  output:
-  path "panaroo_out/*"
+    output:
+    path "*"
 
-  script:
-  """
-  mkdir -p panaroo_out
-  panaroo -i *.gff3 --clean-mode strict -t ${task.cpus} -o panaroo_out --remove-invalid-genes -a pan
-  """
+    script:
+    """
+    panaroo -i *.gff3 --clean-mode strict -t ${task.cpus} --remove-invalid-genes -a pan -o .
+    """
 }
-
